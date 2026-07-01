@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas Chess | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    
+    <div class="language-selector">
+      <select id="languageSelect">
+        <option value="hy">Հայերեն</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+
+    <div class="auth-form">
+      <div class="chess-figures">
+        <div class="knight-sketch"></div>
+        <div class="pawn-sketch"></div>
+      </div>
+      <div class="header-logo">
+        <span class="knight-icon">♞</span>
+        <h1>Veritas Chess</h1>
+      </div>
+
+      
+      <div id="loginContainer" class="form-container active"> ...existing code... </div>
+      <div id="registerContainer" class="form-container"> ...existing code... </div>
+
+      
+      <div id="gameSetupContainer" class="form-container" style="display:none;">
+        <h2>Նոր խաղ</h2>
+        <form id="gameSetupForm">
+          <div class="input-group">
+            <label for="gameMode">Խաղի ռեժիմ</label>
+            <select id="gameMode">
+              <option value="single">Համակարգչի հետ</option>
+              <option value="multi">Օգտատիրոջ հետ</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="gameTime">Ժամանակ</label>
+            <select id="gameTime">
+              <option value="3">3 րոպե</option>
+              <option value="5">5 րոպե</option>
+            </select>
+          </div>
+          <div class="input-group" id="engineStrengthGroup" style="display:none;">
+            <label for="engineStrength">Շարժիչի ուժ</label>
+            <input type="range" id="engineStrength" min="1" max="10" value="5">
+            <span id="engineStrengthValue">5</span>
+          </div>
+          <button type="submit">Սկսել խաղը</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="successMessage" class="message success-message" style="display:none;"></div>
+  <div id="errorMessage" class="message error-message-global" style="display:none;"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

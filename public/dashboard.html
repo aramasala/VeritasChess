@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas Chess | Անձնական Էջ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dashboard-wrap">
+    <header class="dashboard-header">
+      <span class="logo">♞ Veritas Chess</span>
+      <span class="user-name" id="userName"></span>
+      <a href="#" id="logoutLink" class="logout-link">Դուրս գալ</a>
+    </header>
+    <main class="dashboard-main">
+      <div class="game-setup-card">
+        <h1>Նոր խաղ</h1>
+        <form id="gameSetupForm">
+          <div class="input-group">
+            <label for="gameMode">Խաղի ռեժիմ</label>
+            <select id="gameMode">
+              <option value="single">Համակարգչի հետ</option>
+              <option value="multi">Օգտատիրոջ հետ</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="gameTime">Ժամանակ</label>
+            <select id="gameTime">
+              <option value="3">3 րոպե (18 վ/դիրք)</option>
+              <option value="5">5 րոպե (30 վ/դիրք)</option>
+            </select>
+          </div>
+          <div class="input-group" id="engineStrengthGroup">
+            <label for="engineStrength">Շարժիչի ուժ <span id="engineStrengthValue">5</span></label>
+            <input type="range" id="engineStrength" min="1" max="10" value="5">
+          </div>
+          <button type="submit" class="btn-primary">Սկսել խաղը</button>
+        </form>
+        <div id="inviteBox" class="invite-box" style="display:none;">
+          <p>Խաղի հղում (ուղարկել ընկերոջը)</p>
+          <input type="text" id="inviteLink" readonly>
+          <button type="button" id="copyInviteBtn">Պատճենել</button>
+        </div>
+      </div>
+      <div class="join-section" id="joinSection">
+        <h2>Միանալ խաղին</h2>
+        <p>Եթե ստացել եք հղում, բացեք այն այս դիտարկիչում կամ մուտքագրեք խաղի ID</p>
+        <input type="text" id="joinGameId" placeholder="Խաղի ID">
+        <button type="button" id="joinGameBtn">Միանալ</button>
+      </div>
+    </main>
+  </div>
+  <div id="errorMessage" class="message error-message-global" style="display:none;"></div>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

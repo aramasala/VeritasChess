@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas Chess | Մուտք</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="language-selector">
+      <select id="languageSelect">
+        <option value="hy">Հայերեն</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+    <div class="auth-form">
+      <div class="chess-figures">
+        <div class="knight-sketch"></div>
+        <div class="pawn-sketch"></div>
+      </div>
+      <div class="header-logo">
+        <span class="knight-icon">♞</span>
+        <h1>Veritas Chess</h1>
+      </div>
+      <div id="loginContainer" class="form-container active">
+        <h2>Մուտք</h2>
+        <form id="loginForm">
+          <div class="input-group">
+            <label for="loginUsername">Օգտանուն</label>
+            <input type="text" id="loginUsername" placeholder="Օգտանուն" autocomplete="username">
+            <span id="loginUsernameError" class="error-message"></span>
+          </div>
+          <div class="input-group">
+            <label for="loginPassword">Գաղտնաբառ</label>
+            <input type="password" id="loginPassword" placeholder="Գաղտնաբառ" autocomplete="current-password">
+            <span id="loginPasswordError" class="error-message"></span>
+          </div>
+          <button type="submit">Մուտք Գործել</button>
+        </form>
+        <p class="form-switch">Դեռ հաշիվ չունե՞ք — <a href="#" id="showRegister">Գրանցվել</a></p>
+      </div>
+      <div id="registerContainer" class="form-container">
+        <h2>Գրանցում</h2>
+        <form id="registerForm">
+          <div class="input-group">
+            <label for="regUsername">Օգտանուն</label>
+            <input type="text" id="regUsername" placeholder="Օգտանուն" autocomplete="username">
+            <span id="regUsernameError" class="error-message"></span>
+          </div>
+          <div class="input-group">
+            <label for="regEmail">Էլ. Փոստ</label>
+            <input type="email" id="regEmail" placeholder="email@example.com" autocomplete="email">
+            <span id="regEmailError" class="error-message"></span>
+          </div>
+          <div class="input-group">
+            <label for="regPassword">Գաղտնաբառ</label>
+            <input type="password" id="regPassword" placeholder="Գաղտնաբառ" autocomplete="new-password">
+            <span id="regPasswordError" class="error-message"></span>
+          </div>
+          <div class="input-group">
+            <label for="regLanguage">Լեզու</label>
+            <select id="regLanguage">
+              <option value="hy">Հայերեն</option>
+              <option value="en">English</option>
+              <option value="ru">Русский</option>
+            </select>
+          </div>
+          <button type="submit">Գրանցվել</button>
+        </form>
+        <p class="form-switch">Արդեն հաշիվ ունե՞ք — <a href="#" id="showLogin">Մուտք</a></p>
+      </div>
+    </div>
+  </div>
+  <div id="successMessage" class="message success-message" style="display:none;"></div>
+  <div id="errorMessage" class="message error-message-global" style="display:none;"></div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

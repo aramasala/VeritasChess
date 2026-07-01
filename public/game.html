@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas Chess | Խաղ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <span>Դիրք <span id="positionCounter">1</span> / <span id="positionTotal">10</span></span>
+    <span class="timer" id="timer">18</span>
+  </header>
+  <main class="game-main">
+    <div id="chessBoard" class="chess-board"></div>
+    <div class="eval-panel">
+      <p class="eval-hint">Գնահատում (ուս սպիտակների). Օր. +1.5, -0.5</p>
+      <input type="text" id="evalInput" placeholder="+0.0" inputmode="decimal" autocomplete="off">
+      <button type="button" id="submitEvalBtn">Հաստատել</button>
+    </div>
+  </main>
+  <div id="errorMessage" class="message error-message-global" style="display:none;"></div>
+  <script src="js/api.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

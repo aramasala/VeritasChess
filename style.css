@@ -1,0 +1,415 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #1D1230 0%, #120B1E 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 800px;
+    height: 800px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M120 20 C100 40, 140 80, 100 100 C60 120, 90 160, 50 180 C80 170, 140 170, 160 140 C180 100, 150 60, 120 20 Z" fill="%237851A9" opacity="0.04"/></svg>');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.auth-form {
+    background: rgba(25, 15, 45, 0.8);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(120, 81, 169, 0.3);
+    border: 1px solid rgba(120, 81, 169, 0.3);
+    backdrop-filter: blur(10px);
+    color: #EEE;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.chess-figures {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.knight-sketch {
+    position: absolute;
+    left: -30px;
+    bottom: -30px;
+    width: 150px;
+    height: 150px;
+    opacity: 0.1;
+    transform: rotate(-15deg);
+}
+
+.pawn-sketch {
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 120px;
+    height: 120px;
+    opacity: 0.1;
+    transform: rotate(15deg);
+}
+
+.knight-sketch::before {
+    content: "♞";
+    font-size: 120px;
+    color: #7851A9;
+}
+
+.pawn-sketch::before {
+    content: "♟";
+    font-size: 100px;
+    color: #7851A9;
+}
+
+.header-logo {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header-logo .knight-icon {
+    font-size: 3rem;
+    color: #7851A9;
+    text-shadow: 0 0 20px rgba(120, 81, 169, 0.5);
+}
+
+.header-logo h1 {
+    font-size: 1.8rem;
+    color: #EDE6FA;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.auth-form h2 {
+    text-align: center;
+    color: #BFA4E5;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+
+.input-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    color: #C9BDE5;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(120, 81, 169, 0.3);
+    color: #EDE6FA;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #7851A9;
+    box-shadow: 0 0 10px rgba(120, 81, 169, 0.4);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+
+.error-message {
+    color: #ff7a7a;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 1.2em;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #7851A9 0%, #5A3A8A 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(120, 81, 169, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(120, 81, 169, 0.6);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+.language-selector {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    background: rgba(25, 15, 45, 0.85);
+    border: 1px solid rgba(120, 81, 169, 0.4);
+    border-radius: 10px;
+    padding: 5px 10px;
+    box-shadow: 0 0 15px rgba(120, 81, 169, 0.3);
+    backdrop-filter: blur(6px);
+}
+
+.language-selector select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(120, 81, 169, 0.5);
+    color: #DAD0EE;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-selector select:focus {
+    box-shadow: 0 0 8px rgba(120, 81, 169, 0.4);
+    border-color: #7851A9;
+}
+
+
+.form-container {
+    display: none;
+    animation: fadeInUp 0.5s ease-out;
+    position: relative;
+}
+
+.form-container.active {
+    display: block;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.form-switch,
+.form-options {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #C5B9E2;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.form-switch a,
+.form-options a {
+    color: #9E7AD6;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.form-switch a:hover,
+.form-options a:hover {
+    color: #CBAAFF;
+    text-decoration: underline;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: #C5B9E2;
+}
+
+.form-options input[type="checkbox"] {
+    accent-color: #7851A9;
+}
+
+
+.message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 18px;
+    border-radius: 8px;
+    color: white;
+    z-index: 1000;
+    animation: fadeInDown 0.3s ease;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    font-weight: 500;
+}
+
+.success-message {
+    background: rgba(50, 200, 120, 0.9);
+    border: 1px solid rgba(40, 180, 100, 0.8);
+}
+
+.error-message-global {
+    background: rgba(200, 70, 90, 0.9);
+    border: 1px solid rgba(180, 50, 70, 0.8);
+}
+
+@keyframes fadeInDown {
+    from { 
+        transform: translateX(-50%) translateY(-10px); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateX(-50%) translateY(0); 
+        opacity: 1; 
+    }
+}
+
+
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+@media (max-width: 480px) {
+    .auth-form {
+        margin: 1rem;
+        padding: 2rem 1.5rem;
+    }
+    
+    .language-selector {
+        top: 15px;
+        right: 15px;
+        padding: 4px 8px;
+    }
+    
+    .language-selector select {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    
+    .message {
+        width: 95%;
+        font-size: 0.9rem;
+        padding: 12px 15px;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .header-logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .header-logo .knight-icon {
+        font-size: 2.5rem;
+    }
+    
+    
+    .knight-sketch,
+    .pawn-sketch {
+        display: none;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .knight-sketch {
+        left: -40px;
+        bottom: -40px;
+        width: 120px;
+        height: 120px;
+    }
+    
+    .pawn-sketch {
+        right: -30px;
+        top: -30px;
+        width: 100px;
+        height: 100px;
+    }
+    
+    .knight-sketch::before {
+        font-size: 90px;
+    }
+    
+    .pawn-sketch::before {
+        font-size: 80px;
+    }
+}
